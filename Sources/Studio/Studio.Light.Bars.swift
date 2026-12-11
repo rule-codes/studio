@@ -21,7 +21,6 @@ extension Studio.Light.Bars {
             * Self.opening(place.y, half: height, panes: Scalar(Int(clamping: rows)), thickness: thickness, softness: softness)
     }
 
-    /// How open a window of some panes along one axis is at a coordinate from its middle.
     @inlinable
     public static func opening(_ coordinate: Scalar, half: Scalar, panes: Scalar, thickness: Scalar, softness: Scalar) -> Scalar {
         guard panes > 1, half > 0, thickness > 0 else { return 1 }

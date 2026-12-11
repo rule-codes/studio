@@ -71,7 +71,6 @@ extension Studio.Light {
         return open * bars.opening(at: place, width: width, height: height, softness: softness + Swift.max(spread, 0))
     }
 
-    /// How much of the light's area lies at a place on its plane, its bars aside.
     @inlinable
     public func coverage(at place: (x: Scalar, y: Scalar), spread: Scalar = 0) -> Scalar {
         let soft = softness + Swift.max(spread, 0)
