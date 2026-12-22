@@ -70,4 +70,18 @@ struct `Studio Tests` {
         #expect(overhead.coverage(toward: Vector([0, 1, 0])) == 1)
         #expect(overhead.across.dot(overhead.direction) == 0 && overhead.up.dot(overhead.direction) == 0)
     }
+
+    @Test
+    func `a light rebuilt from its stored axes is the same light`() {
+        let rebuilt = Grey.Light(
+            radiance: box.radiance,
+            direction: box.direction,
+            across: box.across,
+            up: box.up,
+            width: box.width,
+            height: box.height,
+            softness: box.softness
+        )
+        #expect(rebuilt == box)
+    }
 }
