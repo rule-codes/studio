@@ -26,5 +26,26 @@
     "claim": "safe",
     "reason": "Scalar is a BinaryFloatingPoint, by the declaration of Studio: the multiplication of t, which lies from 0 to 1, never stops the program.",
     "writer": 9686
+  },
+  {
+    "place": "Sources/Studio/Studio.Light.swift place call",
+    "digest": "1955047601186c8e-e6592723e215fd91",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint, by the declaration of Studio: its products and sums round or give infinity, and never stop the program; the dot product of two such vectors does nothing else that can stop.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Studio/Studio.Light.swift place call",
+    "digest": "93a6a2359f85c3f8-e6592723e215fd91",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint, by the declaration of Studio: its products and sums round or give infinity, and never stop the program; the dot product of two such vectors does nothing else that can stop.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Studio/Studio.Light.swift place call",
+    "digest": "b132ea529b4f6147-e6592723e215fd91",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint, by the declaration of Studio: its products and sums round or give infinity, and never stop the program; the dot product of two such vectors does nothing else that can stop.",
+    "writer": 9686
   }
 ]
