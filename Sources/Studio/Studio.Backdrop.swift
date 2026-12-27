@@ -29,7 +29,7 @@ extension Studio.Backdrop {
         guard length > 0, length.isFinite else { return horizon }
         let height = direction[1] / length
         let width = Swift.max(band, 0) + Swift.max(spread, 0)
-        let share = width > 0 ? Studio.smoothstep(Swift.abs(height) / width) : 1
+        let share = width > 0 ? Studio.smoothstep(height.magnitude / width) : 1
         return horizon.interpolated(to: height < 0 ? floor : ceiling, at: share)
     }
 }

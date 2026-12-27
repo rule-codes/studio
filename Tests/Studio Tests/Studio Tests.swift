@@ -46,6 +46,32 @@ struct `Studio Tests` {
     }
 
     @Test
+    func `a window of one pane has no bars, not even at its edge`() {
+        #expect(Grey.Light.Bars.opening(-1, half: 1, panes: 1, thickness: 0.1, softness: 0) == 1)
+        #expect(Grey.Light.Bars.opening(-1, half: 1, panes: 2, thickness: 0.1, softness: 0) == 1)
+        #expect(Grey.Light.Bars.opening(0, half: 1, panes: 2, thickness: 0.1, softness: 0) == 0)
+    }
+
+    @Test
+    func `a panel covers nothing above its upper edge`() {
+        #expect(box.coverage(toward: Vector([0, 0.2, 1])) == 1)
+        #expect(box.coverage(toward: Vector([0, 0.31, 1])) == 0)
+    }
+
+    @Test(arguments: [0, .infinity, .nan] as [Double])
+    func `the backdrop shows its horizon where a direction has no height`(size: Double) {
+        let backdrop = Grey.Backdrop(floor: Vector([1]), horizon: Vector([2]), ceiling: Vector([3]))
+        #expect(backdrop.radiance(toward: Vector([0, size, 0]))[0] == 2)
+    }
+
+    @Test
+    func `a backdrop without a band steps from floor to ceiling at the horizon`() {
+        let backdrop = Grey.Backdrop(floor: Vector([1]), horizon: Vector([2]), ceiling: Vector([3]), band: 0)
+        #expect(backdrop.radiance(toward: Vector([1, -0.001, 0]))[0] == 1)
+        #expect(backdrop.radiance(toward: Vector([1, 0.001, 0]))[0] == 3)
+    }
+
+    @Test
     func `the backdrop runs from floor through horizon to ceiling`() {
         let backdrop = Grey.Backdrop(floor: Vector([1]), horizon: Vector([2]), ceiling: Vector([3]), band: 0.5)
         #expect(backdrop.radiance(toward: Vector([0, -1, 0]))[0] == 1)

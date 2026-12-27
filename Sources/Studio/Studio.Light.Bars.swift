@@ -27,7 +27,7 @@ extension Studio.Light.Bars {
         let pitch = 2 * half / panes
         let along = (coordinate + half) / pitch
         let nearest = Swift.min(Swift.max(along.rounded(), 1), panes - 1)
-        let away = Swift.abs(along - nearest) * pitch
+        let away = (along - nearest).magnitude * pitch
         return Studio.ramp(inside: away - thickness / 2, width: softness)
     }
 }

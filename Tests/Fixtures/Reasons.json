@@ -1,0 +1,30 @@
+[
+  {
+    "place": "Sources/Studio/Studio.Light.Bars.swift opening arithmetic",
+    "digest": "b062f8d865bbda1f",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint, by the declaration of Studio: the multiplication rounds or gives infinity, and never stops the program.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Studio/Studio.Light.Bars.swift opening arithmetic",
+    "digest": "3eb2426fcd2a1fed",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint, by the declaration of Studio: the subtraction rounds, and never stops the program.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Studio/Studio.swift smoothstep arithmetic",
+    "digest": "552bdb3d8df59512-e9b0c2f8a37156f8",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint, by the declaration of Studio: the subtraction of 2 * t, which lies from 0 to 2, never stops the program.",
+    "writer": 9686
+  },
+  {
+    "place": "Sources/Studio/Studio.swift smoothstep arithmetic",
+    "digest": "0b3f2678a3210252-e9b0c2f8a37156f8",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint, by the declaration of Studio: the multiplication of t, which lies from 0 to 1, never stops the program.",
+    "writer": 9686
+  }
+]

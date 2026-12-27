@@ -74,9 +74,9 @@ extension Studio.Light {
     @inlinable
     public func coverage(at place: (x: Scalar, y: Scalar), spread: Scalar = 0) -> Scalar {
         let soft = softness + Swift.max(spread, 0)
-        let x = Studio.ramp(inside: width - Swift.abs(place.x), width: soft)
+        let x = Studio.ramp(inside: width - place.x.magnitude, width: soft)
         guard x > 0 else { return 0 }
-        let y = Studio.ramp(inside: height - Swift.abs(place.y), width: soft)
+        let y = Studio.ramp(inside: height - place.y.magnitude, width: soft)
         return y > 0 ? x * y : 0
     }
 }
